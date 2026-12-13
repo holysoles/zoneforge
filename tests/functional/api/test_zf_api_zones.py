@@ -1,4 +1,6 @@
 from datetime import datetime
+import dns.message
+import dns.name
 import dns.rdatatype
 import dns.xfr
 from tests.functional.dnspython.tests.nanonameserver import Server
@@ -7,7 +9,7 @@ today_serial = datetime.now().strftime("%Y%m%d")
 XFR_RESPONSE = f"""id 1
 opcode QUERY
 rcode NOERROR
-flags AA
+flags AA QR
 ;QUESTION
 example.com. IN AXFR
 ;ANSWER
